@@ -1,0 +1,57 @@
+"""Platform definitions.
+
+`present` = a string that proves the account exists (checked first).
+`absent`  = a string that proves it does NOT exist, even on HTTP 200.
+Otherwise the HTTP status code decides. See username.py for how a
+challenge/anti-bot page is caught before any of this is trusted.
+"""
+
+SITES = [
+    {"name": "GitHub",         "url": "https://github.com/{u}"},
+    {"name": "GitLab",         "url": "https://gitlab.com/{u}"},
+    {"name": "Codeberg",       "url": "https://codeberg.org/{u}"},
+    {"name": "Bitbucket",      "url": "https://bitbucket.org/{u}/"},
+    {"name": "PyPI",           "url": "https://pypi.org/user/{u}/"},
+    {"name": "npm",            "url": "https://www.npmjs.com/~{u}"},
+    {"name": "Docker Hub",     "url": "https://hub.docker.com/v2/users/{u}"},
+    {"name": "HuggingFace",    "url": "https://huggingface.co/{u}"},
+    {"name": "Kaggle",         "url": "https://www.kaggle.com/{u}"},
+    {"name": "Replit",         "url": "https://replit.com/@{u}"},
+    {"name": "CodePen",        "url": "https://codepen.io/{u}"},
+    {"name": "Dev.to",         "url": "https://dev.to/{u}"},
+    {"name": "Keybase",        "url": "https://keybase.io/{u}"},
+    {"name": "Gravatar",       "url": "https://gravatar.com/{u}.json"},
+    {"name": "Reddit",         "url": "https://www.reddit.com/user/{u}"},
+    {"name": "HackerNews",     "url": "https://news.ycombinator.com/user?id={u}", "present": "karma"},
+    {"name": "Lobsters",       "url": "https://lobste.rs/~{u}"},
+    {"name": "Mastodon.social","url": "https://mastodon.social/@{u}"},
+    {"name": "Bluesky",        "url": "https://public.api.bsky.app/xrpc/app.bsky.actor.getProfile?actor={u}"},
+    {"name": "Telegram",       "url": "https://t.me/{u}", "present": "tgme_page_title"},
+    {"name": "YouTube",        "url": "https://www.youtube.com/@{u}"},
+    {"name": "Steam",          "url": "https://steamcommunity.com/id/{u}",
+                                "absent": "the specified profile could not be found"},
+    {"name": "SoundCloud",     "url": "https://soundcloud.com/{u}"},
+    {"name": "Vimeo",          "url": "https://vimeo.com/{u}"},
+    {"name": "Bandcamp",       "url": "https://bandcamp.com/{u}"},
+    {"name": "Last.fm",        "url": "https://www.last.fm/user/{u}"},
+    {"name": "MyAnimeList",    "url": "https://myanimelist.net/profile/{u}"},
+    {"name": "Letterboxd",     "url": "https://letterboxd.com/{u}/"},
+    {"name": "Goodreads",      "url": "https://www.goodreads.com/{u}"},
+    {"name": "Chess.com",      "url": "https://www.chess.com/member/{u}"},
+    {"name": "Lichess",        "url": "https://lichess.org/@/{u}"},
+    {"name": "Codewars",       "url": "https://www.codewars.com/users/{u}"},
+    {"name": "Exercism",       "url": "https://exercism.org/profiles/{u}"},
+    {"name": "TryHackMe",      "url": "https://tryhackme.com/p/{u}"},
+    {"name": "HackerOne",      "url": "https://hackerone.com/{u}"},
+    {"name": "Behance",        "url": "https://www.behance.net/{u}"},
+    {"name": "Dribbble",       "url": "https://dribbble.com/{u}"},
+    {"name": "Pinterest",      "url": "https://www.pinterest.com/{u}/"},
+    {"name": "Imgur",          "url": "https://imgur.com/user/{u}"},
+    {"name": "Ko-fi",          "url": "https://ko-fi.com/{u}"},
+    {"name": "BuyMeACoffee",   "url": "https://buymeacoffee.com/{u}"},
+    {"name": "Linktree",       "url": "https://linktr.ee/{u}"},
+    {"name": "Substack",       "url": "https://{u}.substack.com"},
+    {"name": "About.me",       "url": "https://about.me/{u}"},
+    {"name": "Untappd",        "url": "https://untappd.com/user/{u}"},
+    {"name": "Duolingo",       "url": "https://www.duolingo.com/profile/{u}"},
+]
